@@ -98,6 +98,7 @@ const Payroll = () => {
     setSuccess('');
     try {
       const res = await api.post('/payroll/generate', {
+        userId: user.id,
         month: selectedMonth,
         year: selectedYear,
       });
@@ -201,6 +202,7 @@ const Payroll = () => {
               {previewData.length > 0 && (
                 <button
                   onClick={handleGenerate}
+                  title={`Generate payroll for ${selectedMonth}/${selectedYear}`}
                   disabled={loading}
                   className="px-5 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-lg shadow-primary-200 disabled:opacity-50"
                 >

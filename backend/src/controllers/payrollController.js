@@ -91,11 +91,20 @@ export const getPayrollPreview = async (req, res, next) => {
   try {
     const { userId, month, year } = req.query;
 
-    if (!userId || !month || !year) {
-      return res.status(400).json({ success: false, message: 'Please provide userId, month, and year' });
+    // UI may only send month/year. If userId is missing, use logged-in user id.
+    const resolvedUserId = userId || req.user?.id;
+
+    if (!resolvedUserId || !month || !year) {
+      return res
+        .status(400)
+        .json({ success: false, message: 'Please provide userId, month, and year' });
     }
 
-    const stats = await calculateMonthlyStats(userId, parseInt(month), parseInt(year));
+    const stats = await calculateMonthlyStats(
+      resolvedUserId,
+      parseInt(month),
+      parseInt(year)
+    );
 
     res.status(200).json({
       success: true,
